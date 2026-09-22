@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forma musikalaren analizatzailea</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <button id="toggleMenu" class="icon-btn" data-i18n-title="menuToggle" data-i18n-aria="menuToggle">☰</button>
+    <h1 data-i18n="appTitle"></h1>
+    <div class="topbar-actions">
+      <div class="lang-switch" role="group" aria-label="Hizkuntza / Idioma">
+        <button data-lang="eu" title="Euskara">EU</button>
+        <button data-lang="es" title="Castellano">ES</button>
+      </div>
+      <label class="btn primary"><span data-i18n="loadAudio"></span>
+        <input type="file" id="audioInput" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac" hidden>
+      </label>
+      <button id="exportBtn" class="btn" data-i18n="saveAnalysis" data-i18n-title="saveAnalysisTitle"></button>
+      <label class="btn" data-i18n-title="openAnalysisTitle"><span data-i18n="openAnalysis"></span>
+        <input type="file" id="jsonInput" accept=".json,application/json" hidden>
+      </label>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Marken menua / Menú de marcas -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-head">
+        <h2 data-i18n="marksHeading"></h2>
+        <button id="addMarkBtn" class="btn primary small" data-i18n="addMark" data-i18n-title="addMarkTitle"></button>
+      </div>
+      <div id="markTree"></div>
+      <div class="help">
+        <p data-i18n="help1"></p>
+        <p data-i18n-html="help2"></p>
+        <p data-i18n-html="help3"></p>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <div id="empty" class="dropzone">
+        <p class="drop-title" data-i18n="dropTitle"></p>
+        <p class="muted" data-i18n="dropText"></p>
+      </div>
+
+      <section id="workspace" hidden>
+        <div class="file-row">
+          <button id="playBtn" class="play" data-i18n-title="playTitle" data-i18n-aria="playTitle">▶</button>
+          <div>
+            <div id="fileName" class="file-name"></div>
+            <div id="timeDisplay" class="time">0:00 / 0:00</div>
+          </div>
+        </div>
+        <p id="timelineHint" class="muted small-hint"></p>
+        <div id="timeline"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Atala editatzeko leihoa / Ventana para editar una sección -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle"></h3>
+      <p id="modalRange" class="muted"></p>
+      <label class="field"><span data-i18n="modalName"></span>
+        <input id="modalLabel" type="text" autocomplete="off">
+      </label>
+      <div class="field"><span data-i18n="modalColor"></span>
+        <div class="color-row">
+          <input id="modalColor" type="color" data-i18n-title="colorPickerTitle">
+          <div id="swatches" class="swatches"></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="modalPlay" class="btn" data-i18n="listenHere"></button>
+        <button id="modalSub" class="btn"></button>
+        <span class="spacer"></span>
+        <button id="modalClose" class="btn primary" data-i18n="done"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <audio id="audio" preload="metadata"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
